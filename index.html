@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KWorld AI Dub</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0b0618;color:#fff;padding:18px}
+.logo{text-align:center;padding:25px 0}
+.logo h1{font-size:38px}.logo span{color:#a855f7}
+.logo p{color:#bbb;margin-top:8px}
+.card{background:#1a1230;padding:18px;border-radius:18px;margin:15px 0}
+.price{background:linear-gradient(135deg,#7c3aed,#2563eb);text-align:center;padding:16px;border-radius:16px;font-weight:bold}
+button{width:100%;padding:16px;border:none;border-radius:30px;font-weight:bold;font-size:16px;margin-top:12px;cursor:pointer}
+.upload{background:linear-gradient(135deg,#a855f7,#2563eb);color:#fff}
+.pay{background:#25D366;color:#fff}
+video{width:100%;border-radius:14px;margin-top:12px;display:none;background:#000}
+select,input{width:100%;padding:14px;margin-top:10px;border-radius:12px;border:none;background:#2a1f45;color:#fff}
+.info{color:#ddd;line-height:1.7;margin-top:10px}
+.total{font-size:22px;font-weight:bold;color:#c084fc}
+</style>
+</head>
+<body>
+<div class="logo">
+<h1>K<span>World</span> AI Dub</h1>
+<p>Badili Video Yako Iongee Kiingereza Kwa Sauti Yako</p>
+</div>
+
+<div class="price">Dakika 1 = TSh 2,000</div>
+
+<div class="card">
+<h3>1. Pakia Video Kutoka Gallery</h3>
+<button class="upload" onclick="document.getElementById('file').click()">📁 Chagua Video Gallery</button>
+<input type="file" id="file" accept="video/mp4,video/quicktime,video/*" hidden>
+<video id="preview" controls></video>
+<div class="info" id="info">Hakuna video iliyochaguliwa bado.</div>
+
+<label>Lugha ya video:</label>
+<select id="lang">
+<option>Kiswahili</option><option>Kiarabu</option>
+<option>Kifaransa</option><option>Kihispania</option><option>Nyingine</option>
+</select>
+<select><option>Badili kuwa: English</option></select>
+</div>
+
+<div class="card">
+<h3>2. Lipa Tigo Pesa</h3>
+<div class="info">
+Namba: <b>0656287155</b><br>
+Jumla ya kulipa: <span class="total" id="total">TSh 0</span>
+</div>
+<input id="name" placeholder="Jina lako">
+<input id="txn" placeholder="Transaction ID ya malipo">
+<button class="pay" onclick="sendOrder()">✅ Nimelipa, Tuma Order WhatsApp</button>
+<div class="info">Baada ya WhatsApp kufunguka, tuma na video yenyewe kwenye chat hiyo.</div>
+</div>
+
+<script>
+let minutes=0, fileName="";
+document.getElementById('file').onchange=function(e){
+  let f=e.target.files[0]; if(!f) return;
+  fileName=f.name;
+  let v=document.getElementById('preview');
+  v.src=URL.createObjectURL(f); v.style.display='block';
+  v.onloadedmetadata=function(){
+    minutes=Math.ceil(v.duration/60);
+    let price=minutes*2000;
+    document.getElementById('info').innerHTML=
+    "Video: "+fileName+"<br>Muda: "+Math.round(v.duration)+" sekunde ("+minutes+" dakika)";
+    document.getElementById('total').innerText="TSh "+price.toLocaleString();
+  }
+}
+function sendOrder(){
+  if(!fileName) return alert("Chagua video kutoka Gallery kwanza!");
+  let name=document.getElementById('name').value;
+  let txn=document.getElementById('txn').value;
+  let lang=document.getElementById('lang').value;
+  let price=minutes*2000;
+  let msg="Habari KWorld AI Dub, mimi "+name+
+  ". Nimetuma video: "+fileName+
+  ", lugha "+lang+" kwenda English, dakika "+minutes+
+  ", TSh "+price+", Transaction ID: "+txn;
+  window.open("https://wa.me/255656287155?text="+encodeURIComponent(msg));
+}
+</script>
+</body>
+</html>
